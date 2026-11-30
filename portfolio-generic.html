@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jason Mark Advincula — AI Systems Engineer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0B1120;
+  --surface: #151D2E;
+  --surface-raised: #1A2436;
+  --border: #232F45;
+  --text: #C8CED8;
+  --text-muted: #7B8698;
+  --heading: #F0F2F5;
+  --accent: #7C3AED;
+  --accent2: #E11D8F;
+  --code-bg: #0F1729;
+  --tag-bg: rgba(124,58,237,0.1);
+  --tag-text: #A78BFA;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F8F9FB; --surface: #FFFFFF; --surface-raised: #F1F3F7;
+    --border: #DDE1E8; --text: #3B4252; --text-muted: #6B7280;
+    --heading: #111827; --code-bg: #EEF0F4;
+    --tag-bg: rgba(124,58,237,0.08); --tag-text: #6D28D9;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1120; --surface: #151D2E; --surface-raised: #1A2436;
+  --border: #232F45; --text: #C8CED8; --text-muted: #7B8698;
+  --heading: #F0F2F5; --code-bg: #0F1729;
+  --tag-bg: rgba(124,58,237,0.1); --tag-text: #A78BFA;
+}
+:root[data-theme="light"] {
+  --bg: #F8F9FB; --surface: #FFFFFF; --surface-raised: #F1F3F7;
+  --border: #DDE1E8; --text: #3B4252; --text-muted: #6B7280;
+  --heading: #111827; --code-bg: #EEF0F4;
+  --tag-bg: rgba(124,58,237,0.08); --tag-text: #6D28D9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+
+h1, h2, h3 { font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); text-wrap: balance; }
+h2 { font-size: 1.35rem; font-weight: 600; margin: 2.8rem 0 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+h4 { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 0.3rem; font-family: 'Inter', system-ui, sans-serif; }
+
+p { margin: 0.5rem 0; max-width: 68ch; }
+strong { color: var(--heading); font-weight: 600; }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+ul { margin: 0.5rem 0 0.5rem 1.4rem; }
+li { margin: 0.3rem 0; }
+li::marker { color: var(--text-muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.hero-top { display: flex; align-items: center; gap: 1.2rem; }
+.hero-avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 1.3rem;
+  color: #fff; letter-spacing: 0.02em;
+}
+.hero-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); }
+.hero-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.4rem 0.6rem; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;
+  line-height: 1; transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+/* Nav */
+.nav { display: flex; gap: 1.5rem; padding: 1rem 0; }
+.nav a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.01em; }
+.nav a:hover { color: var(--heading); }
+
+/* Headline */
+.headline { padding: 2rem 0 0.5rem; }
+.headline-text {
+  font-size: 1.5rem; font-weight: 700; line-height: 1.4; color: var(--heading);
+  font-family: 'DM Sans', system-ui, sans-serif; max-width: 56ch;
+}
+.headline-sub { font-size: 0.95rem; color: var(--text); margin-top: 0.8rem; max-width: 62ch; line-height: 1.8; }
+
+/* Stat row */
+.stat-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.8rem 0; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stat-item { text-align: center; min-width: 80px; }
+.stat-num { font-size: 1.5rem; font-weight: 800; font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; margin-top: 0.1rem; }
+
+/* Project cards */
+.project-card {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 10px; padding: 1.5rem; margin: 1.2rem 0;
+}
+.project-card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+.project-card-header h3 { margin: 0; font-size: 1.05rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+.tag { display: inline-block; padding: 0.15em 0.55em; border-radius: 4px; font-size: 0.72rem; font-weight: 600; background: var(--tag-bg); color: var(--tag-text); letter-spacing: 0.02em; }
+.project-section { margin-top: 0.8rem; }
+.project-section p { font-size: 0.9rem; margin: 0.2rem 0; line-height: 1.7; }
+.project-evidence { font-size: 0.88rem; margin: 0.6rem 0 0.2rem 1.3rem; }
+.project-evidence li { margin: 0.2rem 0; }
+
+/* Accent sections */
+.accent-section { border-left: 3px solid var(--accent); padding-left: 1.3rem; margin: 1.2rem 0; }
+.accent-section h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.accent-section p { font-size: 0.9rem; line-height: 1.7; }
+
+/* Skills grid */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
+.skill-group h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 0.4rem; font-family: 'Inter', system-ui, sans-serif; }
+.skill-group p { font-size: 0.88rem; margin: 0; color: var(--text); line-height: 1.6; }
+
+/* Contact / Footer */
+.contact { text-align: center; padding: 2.5rem 0 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+.contact h2 { border-bottom: none; text-align: center; }
+.contact-email { font-size: 1.1rem; color: var(--heading); font-weight: 600; margin-top: 0.5rem; }
+.contact-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+/* Accessibility */
+@media (forced-colors: active) {
+  .hero-avatar { background: LinkText !important; }
+  .headline-text { color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  body { padding: 1.5rem 1rem; }
+  .hero-top { gap: 0.8rem; }
+  .hero-name { font-size: 1.3rem; }
+  .hero-avatar { width: 52px; height: 52px; font-size: 1.1rem; }
+  .headline-text { font-size: 1.25rem; }
+  .nav { gap: 1rem; }
+  .stat-row { gap: 1rem; }
+  .stat-item { min-width: 70px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="hero-top">
+    <div class="hero-avatar">JA</div>
+    <div>
+      <div class="hero-name">Jason Mark Advincula</div>
+      <div class="hero-subtitle">jaze.advincula@gmail.com</div>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">&#9790;</button>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#projects">Projects</a>
+  <a href="#resume">Resume</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HEADLINE -->
+<section class="headline">
+  <div class="headline-text">I build production AI systems: pipelines, full-stack web apps, and cloud infrastructure that ship real products.</div>
+  <p class="headline-sub">Python and Node.js. Railway, Cloudflare Workers, Google Apps Script. PostgreSQL, D1, Sheets-as-database. 160,000+ lines of code across 6 production pipelines, 4 live web properties, and 1,100+ deployed articles, all backed by 60+ automated guards and a 24-rule governance framework.</p>
+</section>
+
+<!-- STATS -->
+<div class="stat-row">
+  <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Pipelines</div></div>
+  <div class="stat-item"><div class="stat-num">160K+</div><div class="stat-label">Lines of Code</div></div>
+  <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Live Properties</div></div>
+  <div class="stat-item"><div class="stat-num">1,141</div><div class="stat-label">Tests</div></div>
+  <div class="stat-item"><div class="stat-num">96.6%</div><div class="stat-label">Acceptance Rate</div></div>
+  <div class="stat-item"><div class="stat-num">43</div><div class="stat-label">Benchmarks</div></div>
+  <div class="stat-item"><div class="stat-num">13+</div><div class="stat-label">API Integrations</div></div>
+</div>
+
+<hr>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+<h2>Featured Projects</h2>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>AUTO: Vehicle Reviews Pipeline</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Python</span>
+    <span class="tag">11 Steps</span>
+    <span class="tag">60+ Guards</span>
+    <span class="tag">PII Detection</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>Producing vehicle review content at scale requires orchestrating multiple AI models for research, writing, image processing, and editorial review while maintaining factual accuracy against manufacturer specifications and preventing PII from reaching production.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>An 11-step Python pipeline with a compare flow (dual editorial voices), a 6-layer manufacturer trust cascade ensuring verified specs can't be overridden by LLM hallucination, AI image transforms with automatic PII censoring, and 60+ named guards across 10 quality categories.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>422 posts</strong> deployed to production</li>
+      <li><strong>1,041 automated tests</strong> grown from 102 through regression prevention</li>
+      <li><strong>60+ guards</strong> with trigger conditions, failure modes, and incident traceability</li>
+      <li><strong>6-layer trust cascade</strong> preventing hallucinated manufacturer specifications</li>
+    </ul>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>VOL: Full-Stack Content Publishing System</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Node.js</span>
+    <span class="tag">Express</span>
+    <span class="tag">PostgreSQL</span>
+    <span class="tag">Railway</span>
+    <span class="tag">pg-boss</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>Publishing content at scale requires coordinating topic discovery, article production, editorial validation, and deployment across multiple services, without manual intervention and without quality degradation.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>A Node.js/Express monorepo deployed as 3 Railway services with PostgreSQL, S3-compatible storage, an RBAC dashboard (3 roles with audit logging), and autonomous pg-boss scheduling with 6 job types. The system discovers topics, produces articles, validates through editorial gates, and publishes autonomously.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>96.6% acceptance rate</strong> on autonomously produced content</li>
+      <li><strong>31,000 lines of code</strong> across 200 JavaScript files</li>
+      <li><strong>105 acceptance tests</strong> in a 3-tier structure (smoke, PG, Railway)</li>
+      <li><strong>~$0.015/article</strong> production cost, validated under 52% of daily budget ceiling</li>
+    </ul>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>HMO: Insurance Agent Portal</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Google Apps Script</span>
+    <span class="tag">Bootstrap 5</span>
+    <span class="tag">Google Sheets</span>
+    <span class="tag">CLASP</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>A small team of insurance agents needed a client management and policy renewal tool but had zero budget for infrastructure: no servers, no database subscriptions, no auth providers.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>A Google Apps Script web app with a Bootstrap 5 SPA frontend and Google Sheets as the structured backend. Two-layer authentication (Google account gate + SHA-256 PIN), RBAC data isolation between agents, CacheService provider caching (2,310 rows, 6h TTL), and a CLASP-managed development workflow.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>$0 infrastructure cost</strong> using Sheets as database, CacheService instead of Redis</li>
+      <li><strong>Pre-implementation audit</strong> caught 6 contradictions, 8 risks, 5 workflow gaps before any code</li>
+      <li><strong>67 test steps</strong> with 14 verification functions tracked in-spreadsheet</li>
+      <li><strong>8 successful deployments</strong> through Phase 3.5A</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<hr>
+
+<!-- RESUME -->
+<section id="resume">
+<h2>Resume</h2>
+
+<h3>Technical Skills</h3>
+<div class="skills-grid">
+  <div class="skill-group">
+    <h3>Languages</h3>
+    <p>Python, JavaScript/Node.js, HTML/CSS, Google Apps Script</p>
+  </div>
+  <div class="skill-group">
+    <h3>AI / ML Services</h3>
+    <p>Claude, Gemini, GPT-5.4, Sonar Pro, OpenRouter, Nemotron, Qwen, KoalaWriter</p>
+  </div>
+  <div class="skill-group">
+    <h3>Frameworks</h3>
+    <p>Express.js, EJS, Astro.js, FastAPI, Pydantic v2, httpx (async), Bootstrap 5</p>
+  </div>
+  <div class="skill-group">
+    <h3>Databases &amp; Storage</h3>
+    <p>PostgreSQL (16 migrations, pg-boss), D1 (Cloudflare), SQLite, Google Sheets, Cloudflare R2, Railway S3</p>
+  </div>
+  <div class="skill-group">
+    <h3>Infrastructure</h3>
+    <p>Railway (IaC), Cloudflare Workers/R2, n8n Cloud, GitHub auto-deploy, GAS (CLASP), Pino logging</p>
+  </div>
+  <div class="skill-group">
+    <h3>Practices</h3>
+    <p>AI-assisted development, RBAC, hook-based governance, batch orchestration, benchmark-driven evaluation, CI/quality hooks</p>
+  </div>
+</div>
+
+<h3 style="margin-top: 2rem;">How I Work</h3>
+
+<div class="accent-section">
+  <h3>AI-Assisted Development</h3>
+  <p>I use Claude Code as my primary engineering tool. The architecture, decisions, quality systems, and debugging are mine. The AI provides velocity. I built a 24-rule governance framework that constrains how the AI operates during development, including rules against fabrication, proceeding on ambiguity, and building against the plan.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Incident-Driven Engineering</h3>
+  <p>Every rule, guard, and process exists because something failed in production. BR#20 (background task monitoring) was created after statistically confirming that 3/7 runs died without polling vs 4/4 survived with it. I don't design for hypothetical risks. I build defenses against observed failure modes.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Cost-Conscious Engineering</h3>
+  <p>100x image cost reduction (KoalaImages &rarr; direct Gemini). 94% vision cost reduction (Qwen+Opus &rarr; Gemini Flash). VOL system validated at &lt;52% of daily budget ceiling. $0 infrastructure for HMO: Google Sheets as database, CacheService instead of Redis, SHA-256 auth without external providers.</p>
+</div>
+
+</section>
+
+<hr>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <div class="contact-email">jaze.advincula@gmail.com</div>
+  <p class="contact-note">November 2026</p>
+</section>
+
+<script>
+(function() {
+  var t = document.getElementById('themeToggle');
+  var r = document.documentElement;
+  var s = '☀';
+  var m = '☾';
+  function get() {
+    try { return localStorage.getItem('theme'); } catch(e) { return null; }
+  }
+  function set(v) {
+    try { localStorage.setItem('theme', v); } catch(e) {}
+  }
+  var saved = get();
+  if (saved) {
+    r.setAttribute('data-theme', saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    r.setAttribute('data-theme', 'light');
+  }
+  function update() { t.textContent = r.getAttribute('data-theme') === 'light' ? m : s; }
+  update();
+  t.addEventListener('click', function() {
+    var next = r.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    r.setAttribute('data-theme', next);
+    set(next);
+    update();
+  });
+})();
+</script>
+
+</body>
+</html>

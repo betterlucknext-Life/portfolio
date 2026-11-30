@@ -1,0 +1,351 @@
+<title>Jason Mark Advincula — AI Systems Engineer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0B1120;
+  --surface: #151D2E;
+  --surface-raised: #1A2436;
+  --border: #232F45;
+  --text: #C8CED8;
+  --text-muted: #7B8698;
+  --heading: #F0F2F5;
+  --accent: #7C3AED;
+  --accent2: #E11D8F;
+  --code-bg: #0F1729;
+  --table-stripe: rgba(124,58,237,0.04);
+  --track: #1A2436;
+  --tag-bg: rgba(124,58,237,0.1);
+  --tag-text: #A78BFA;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F8F9FB; --surface: #FFFFFF; --surface-raised: #F1F3F7;
+    --border: #DDE1E8; --text: #3B4252; --text-muted: #6B7280;
+    --heading: #111827; --code-bg: #EEF0F4; --table-stripe: rgba(124,58,237,0.04);
+    --track: #E5E7EB; --tag-bg: rgba(124,58,237,0.08); --tag-text: #6D28D9;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1120; --surface: #151D2E; --surface-raised: #1A2436;
+  --border: #232F45; --text: #C8CED8; --text-muted: #7B8698;
+  --heading: #F0F2F5; --code-bg: #0F1729; --table-stripe: rgba(124,58,237,0.04);
+  --track: #1A2436; --tag-bg: rgba(124,58,237,0.1); --tag-text: #A78BFA;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+
+h1, h2, h3 { font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); text-wrap: balance; }
+h1 { font-size: 2rem; font-weight: 700; margin: 2.5rem 0 0.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; font-weight: 600; margin: 2.8rem 0 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+
+p { margin: 0.5rem 0; max-width: 68ch; }
+strong { color: var(--heading); font-weight: 600; }
+code { font-family: 'JetBrains Mono', monospace; background: var(--code-bg); padding: 0.12em 0.4em; border-radius: 4px; font-size: 0.85em; color: var(--heading); }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+ul { margin: 0.5rem 0 0.5rem 1.4rem; }
+li { margin: 0.3rem 0; }
+li::marker { color: var(--text-muted); }
+
+/* Hero */
+.hero { padding: 3rem 0 2rem; }
+.hero-name {
+  font-size: 2.8rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+  font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading);
+}
+.hero-title {
+  font-size: 1.2rem; font-weight: 500; margin-top: 0.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.hero-meta { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.8rem; line-height: 1.7; }
+.hero-summary { margin-top: 1.2rem; font-size: 1.02rem; max-width: 62ch; color: var(--text); line-height: 1.8; }
+
+/* Stat row */
+.stat-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.8rem 0; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stat-item { text-align: center; min-width: 80px; }
+.stat-num { font-size: 1.5rem; font-weight: 800; font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; margin-top: 0.1rem; }
+
+/* Capability cards */
+.cap-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.3rem 1.5rem; margin: 1rem 0; }
+.cap-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.cap-card p { font-size: 0.9rem; margin: 0.3rem 0; }
+.cap-card ul { font-size: 0.9rem; margin: 0.4rem 0 0.2rem 1.3rem; }
+.cap-card li { margin: 0.2rem 0; }
+
+/* Tags */
+.tag { display: inline-block; padding: 0.15em 0.55em; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: var(--tag-bg); color: var(--tag-text); letter-spacing: 0.02em; margin-right: 0.3rem; vertical-align: middle; }
+
+/* Role cards */
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.role-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; }
+.role-card h3 { font-size: 0.95rem; margin: 0 0 0.3rem; }
+.role-card p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+.evidence-bar { height: 4px; border-radius: 2px; background: var(--track); margin-top: 0.5rem; overflow: hidden; }
+.evidence-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th { text-align: left; padding: 0.6rem 1rem; font-weight: 600; color: var(--heading); background: var(--surface-raised); border-bottom: 2px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td { padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--table-stripe); }
+
+/* Section accent */
+.accent-section { border-left: 3px solid var(--accent); padding-left: 1.3rem; margin: 1.2rem 0; }
+
+/* Skills grid */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
+.skill-group h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 0.4rem; font-family: 'Inter', system-ui, sans-serif; }
+.skill-group p { font-size: 0.88rem; margin: 0; color: var(--text); line-height: 1.6; }
+
+/* Footer */
+.footer { text-align: center; padding: 2.5rem 0 1rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+
+@media (forced-colors: active) {
+  .hero-title, .stat-num { -webkit-text-fill-color: currentColor; background: none; }
+  .evidence-fill { background: LinkText !important; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-name">Jason Mark Advincula</div>
+  <div class="hero-title">AI Systems Engineer &amp; Full-Stack Platform Builder</div>
+  <div class="hero-meta">jaze.advincula@gmail.com &middot; November 2026</div>
+  <p class="hero-summary">I design, build, and operate AI-powered production systems &mdash; from Python content pipelines to full-stack Node.js web applications with cloud infrastructure, RBAC dashboards, and autonomous job scheduling. Over 7 months: 4 live web properties, 6 production pipelines, 13+ API integrations, 160K+ lines of code across Python and JavaScript, 1,100+ articles deployed, and a 24-rule governance framework that keeps the AI reliable.</p>
+</div>
+
+<div class="stat-row">
+  <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Pipelines</div></div>
+  <div class="stat-item"><div class="stat-num">160K+</div><div class="stat-label">Lines of Code</div></div>
+  <div class="stat-item"><div class="stat-num">1,141</div><div class="stat-label">Tests</div></div>
+  <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Guards</div></div>
+  <div class="stat-item"><div class="stat-num">43</div><div class="stat-label">Benchmarks</div></div>
+  <div class="stat-item"><div class="stat-num">24</div><div class="stat-label">Rules</div></div>
+  <div class="stat-item"><div class="stat-num">1,100+</div><div class="stat-label">Articles</div></div>
+  <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Live Properties</div></div>
+</div>
+
+<hr>
+
+<!-- WHAT I DO -->
+<h2>What I Do</h2>
+
+<div class="cap-card">
+  <h3><span class="tag">Core</span> Full-Stack Web Application Engineering</h3>
+  <p>I build complete web applications &mdash; backend, frontend, database, cloud infrastructure, authentication, and operations tooling. Not just pipelines.</p>
+  <ul>
+    <li><strong>Node.js/Express monorepo</strong> &mdash; 3 Railway services (web, worker, admin), PostgreSQL, S3 storage. 200 JS files, ~31K LOC</li>
+    <li><strong>RBAC dashboard</strong> &mdash; 3 roles (readonly/operator/admin), PG sessions, audit logging, 6 views with real-time worker progress</li>
+    <li><strong>Autonomous scheduling</strong> &mdash; pg-boss with 6 job types, checkpoint/resume, atomic budget reservation</li>
+    <li><strong>Railway infrastructure-as-code</strong> &mdash; declarative config, health checks, auto-deploy from GitHub</li>
+    <li><strong>96.6% acceptance rate</strong> on autonomously produced content at ~$0.015/article</li>
+    <li><strong>Google Apps Script web app</strong> &mdash; Bootstrap 5 SPA with Google Sheets backend, two-layer auth (Google account gate + SHA-256 PIN), RBAC data isolation, CacheService provider caching (2,310 rows, 6h TTL)</li>
+    <li><strong>CLASP development workflow</strong> &mdash; version-controlled GAS project with local IDE tooling, structured push/deploy cycle instead of the web editor</li>
+    <li><strong>TestResults sheet</strong> &mdash; systematic test tracking in the spreadsheet itself (67 test steps, 14 verification functions) instead of manually copy-pasting logs from the GAS script editor</li>
+    <li><strong>Pre-implementation audit</strong> &mdash; found 6 critical contradictions, 8 architectural risks, 5 CLASP workflow gaps before writing any code</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Core</span> AI Pipeline Engineering</h3>
+  <p>I build multi-stage pipelines where each step has a defined contract, automated guards, and failure handling. Not scripts chained together &mdash; production systems with observability, cost tracking, and self-learning capabilities.</p>
+  <ul>
+    <li><strong>6 production pipelines</strong> across Python and Node.js &mdash; health, automotive, entertainment, pet care, content publishing, AdSense</li>
+    <li><strong>Contract enforcement</strong> &mdash; per-step manifests declaring what MUST be emitted, with automatic violation detection and retry-then-halt</li>
+    <li><strong>Self-learning feedback loops</strong> &mdash; post-batch audits route findings to skill files, strengthen patterns on recurrence, cap growth to prevent context bloat</li>
+    <li><strong>Freeze-and-raise error model</strong> &mdash; no silent skips, no fake success. Frozen articles are logged, reviewable, resumable</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Core</span> Multi-Model AI Orchestration</h3>
+  <p>I integrate 13+ API services within single production workflows, choosing each model from benchmarked evidence &mdash; not defaults.</p>
+  <ul>
+    <li><strong>13+ integrations</strong>: Sonar Pro, Gemini 3.5 Flash, GPT-5.4 Image 2, DataForSEO, OpenRouter, Firecrawl, AdPlexity Social, SearchApi, KoalaWriter, Freepik, Cloudflare R2, pg-boss, Railway</li>
+    <li><strong>43 benchmark studies</strong> before adopting any tool &mdash; writer comparisons, vision benchmarks, citation reliability, cost/quality analyses, legal ToS reviews</li>
+    <li><strong>Circuit breaker per provider</strong> with exponential backoff, Retry-After parsing, typed error classification</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Core</span> LLM Output Quality Management</h3>
+  <p>I treat LLM output quality as a systems problem. When an LLM gets something wrong, the fix is architectural &mdash; a guard, a trust cascade, a correction chain &mdash; not a prompt tweak.</p>
+  <ul>
+    <li><strong>Manufacturer trust cascade</strong> &mdash; 6-layer provenance chain ensuring verified specs can't be overridden by LLM hallucination</li>
+    <li><strong>Binary LLM gate</strong> &mdash; gate checks content only (factual accuracy, hedging). Structure and links handled deterministically. "Verifiers prescribe, pipeline applies"</li>
+    <li><strong>Correction chain preservation</strong> &mdash; snapshot/restore across 5 stages preventing downstream rewrites from reverting upstream corrections</li>
+    <li><strong>60+ named guards</strong> with trigger conditions, failure modes, and incident traceability</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Support</span> Process Governance &amp; Reliability</h3>
+  <p>I build governance through architecture, not discipline. 24 behavioral rules, each hook-enforced, each born from a specific production incident.</p>
+  <ul>
+    <li><strong>Plan-mode enforcement</strong> &mdash; hard-blocks shipping until all 24 rules are reviewed in the plan</li>
+    <li><strong>1,141 automated tests</strong> &mdash; 1,041 smoke tests + 105 acceptance tests (3-tier: smoke, PG, Railway)</li>
+    <li><strong>PII detection &amp; auto-censoring</strong> &mdash; 7 prompt locations, manufacturer badge exclusion, PIL fallback</li>
+    <li><strong>Source pack quality gate</strong> &mdash; early exit before write cost if sources are thin. Skip, don't hold</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Support</span> Production Deployment &amp; Operations</h3>
+  <p>I don't just build pipelines &mdash; I deploy them, operate the products, and hand them off with documentation.</p>
+  <ul>
+    <li><strong>4 live web properties</strong> across automotive, entertainment, health, and content publishing</li>
+    <li><strong>Railway cloud infrastructure</strong> &mdash; 3 services + PG + S3, infrastructure-as-code, auto-deploy</li>
+    <li><strong>n8n Cloud pipeline integration</strong> &mdash; TV pipeline rebuilt natively (364 nodes), 11 operational standards</li>
+    <li><strong>3 operating guides + 7 PDFs</strong> for operator handoff. Cost range: $0.015&ndash;$6.24/article</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Support</span> Debugging AI Systems</h3>
+  <p>I debug at the interaction level &mdash; where LLM behavior, pipeline architecture, and production data intersect.</p>
+  <ul>
+    <li><strong>5-fix iteration chains</strong> &mdash; systematic narrowing from wrong hypothesis to confirmed root cause to production fix</li>
+    <li><strong>Multi-bug compound diagnosis</strong> &mdash; editorial score ceiling traced through 3 bugs across 6 pipeline layers</li>
+    <li><strong>JSONB serialization root causes</strong> &mdash; pg-boss v12 cancel bug traced through 3 rounds to array destructuring</li>
+    <li><strong>Live incident response</strong> &mdash; Together AI degradation handled during 50-article batch with zero failures</li>
+  </ul>
+</div>
+
+<div class="cap-card">
+  <h3><span class="tag">Support</span> Content Strategy &amp; Methodology Design</h3>
+  <p>I design original content methodologies, not just pipelines for existing strategies.</p>
+  <ul>
+    <li><strong>Community mining</strong> &mdash; 5-phase automated discovery from Reddit/forums with validation gates</li>
+    <li><strong>Life Coherence</strong> &mdash; cross-article persona consistency with health hard gates and 6-channel claim tracking</li>
+    <li><strong>Organic authenticity</strong> &mdash; calibrated imperfections, anti-minimalist overbuilding, persona-consistent voice DNA</li>
+    <li><strong>YMYL classification</strong> &mdash; 3-tier auto-classifier for health/financial content</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- HOW I WORK -->
+<h2>How I Work</h2>
+
+<div class="accent-section">
+  <h3>AI-Assisted Development</h3>
+  <p>I use Claude Code as my primary engineering tool. The architecture, decisions, quality systems, and debugging are mine. The AI provides velocity. I built the 24-rule governance framework that constrains how the AI operates during development &mdash; including rules against fabrication (BR#13), rushed self-correction (BR#14), proceeding on ambiguity (BR#16), and building against the plan (BR#24).</p>
+</div>
+
+<div class="accent-section">
+  <h3>Incident-Driven Engineering</h3>
+  <p>Every rule, guard, and process exists because something failed in production. BR#20 (background task monitoring) was created after statistically confirming that 3/7 runs died without polling vs 4/4 survived with it. BR#24 (surface contradictions) was created after git-based publishing was built despite the plan specifying S3 storage. I don't design for hypothetical risks &mdash; I build defenses against observed failure modes.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Cost-Conscious Engineering</h3>
+  <p>I track costs per article, per step, per API call. 100x image cost reduction (KoalaImages &rarr; direct Gemini). 94% vision cost reduction (Qwen+Opus &rarr; Gemini Flash). VOL system validated at &lt;52% of daily budget ceiling ($0.006&ndash;$0.013/article). Cross-session API queuing to prevent credit waste on parallel retries. $0 infrastructure for HMO &mdash; Google Sheets as database, CacheService instead of Redis, in-app renewal management instead of email quotas, SHA-256 auth without external providers. Deliberate zero-cost architecture for a small-team tool.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Evaluate Before Adopting</h3>
+  <p>43 benchmark studies. Data-driven rejections (Firecrawl: 6&ndash;46% null rates; LLM-native citations: 11&ndash;33% hallucination; KoalaImages: ghost-404). Data-driven adoptions (GPT Image 2: 0% moderation-block; V4 Flash + Gemini 2.5 Flash hybrid). Feasibility validation (1K articles/day throughput). Legal evaluation (TMDB ToS) before adoption. Pre-implementation auditing &mdash; HMO project audited against plan before writing code: surfaced 6 contradictions, 8 risks, 5 workflow gaps across 3 review rounds.</p>
+</div>
+
+<hr>
+
+<!-- ROLES -->
+<h2>Roles I Fit</h2>
+
+<div class="role-grid">
+  <div class="role-card">
+    <h3>AI Systems / Platform Engineer</h3>
+    <p>Full-stack production systems (Python + Node.js), multi-model orchestration, cloud infrastructure, RBAC, autonomous scheduling</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:97%"></div></div>
+  </div>
+  <div class="role-card">
+    <h3>Full-Stack AI Product Engineer</h3>
+    <p>Complete web applications end-to-end: backend, frontend, database, auth, cloud infra, operator handoff</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:95%"></div></div>
+  </div>
+  <div class="role-card">
+    <h3>AI Operations / Reliability Engineer</h3>
+    <p>24-rule governance, 1,141 tests, circuit breakers, checkpoint/resume, budget controls, structured logging</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:90%"></div></div>
+  </div>
+  <div class="role-card">
+    <h3>AI Product Builder</h3>
+    <p>4 live properties, end-to-end ownership, editorial + market + cost decisions, operator documentation</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:88%"></div></div>
+  </div>
+  <div class="role-card">
+    <h3>AI Quality Engineer</h3>
+    <p>60+ guards, binary gate, PII detection, editorial gates, 43 benchmarks before adoption</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:85%"></div></div>
+  </div>
+  <div class="role-card">
+    <h3>Solutions Engineer (AI)</h3>
+    <p>13+ API integrations in production with real money, circuit breakers, budget controls, provider reconciliation</p>
+    <div class="evidence-bar"><div class="evidence-fill" style="width:82%"></div></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- SKILLS -->
+<h2>Technical Skills</h2>
+
+<div class="skills-grid">
+  <div class="skill-group">
+    <h3>Languages</h3>
+    <p>Python, JavaScript/Node.js, HTML/CSS, Google Apps Script</p>
+  </div>
+  <div class="skill-group">
+    <h3>AI / ML Services</h3>
+    <p>Claude, Gemini, GPT-5.4, Sonar Pro, OpenRouter, Qwen, KoalaWriter, rembg, SAM2</p>
+  </div>
+  <div class="skill-group">
+    <h3>Frameworks</h3>
+    <p>Express.js, EJS, FastAPI, Astro.js, Pydantic v2, httpx (async), MCP (FastMCP)</p>
+  </div>
+  <div class="skill-group">
+    <h3>Databases &amp; Storage</h3>
+    <p>PostgreSQL (16 migrations, pg-boss), SQLite, Google Sheets, Cloudflare R2, Railway S3 bucket</p>
+  </div>
+  <div class="skill-group">
+    <h3>Infrastructure</h3>
+    <p>Railway (IaC), Cloudflare R2/Workers, n8n Cloud, GitHub auto-deploy, GAS (CLASP), Pino logging</p>
+  </div>
+  <div class="skill-group">
+    <h3>Practices</h3>
+    <p>AI-assisted development, CLASP, RBAC, hook-based governance, batch orchestration, benchmark-driven tooling</p>
+  </div>
+</div>
+
+<hr>
+
+<!-- PROJECTS -->
+<h2>Projects</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Project</th><th>What It Is</th><th>Scale</th></tr></thead>
+<tbody>
+<tr><td><strong>VOL</strong></td><td>Full-stack automated content publishing. Node.js/Express, PostgreSQL, S3, RBAC dashboard, pg-boss scheduling, Railway. Discovery pipeline + article production + validation + autonomous publication. 96.6% acceptance</td><td>86 published, 105 tests, 31K LOC</td></tr>
+<tr><td><strong>AUTO</strong></td><td>Vehicle reviews pipeline. 11 steps, compare flow (dual editorial voices), manufacturer trust cascade, 60+ guards, AI image transforms + PII censoring</td><td>422 posts, 1,041 tests</td></tr>
+<tr><td><strong>SW</strong></td><td>Health content pipeline. 14 steps, contract enforcement, self-learning audit loop, Google Ads compliance, Astro publishing</td><td>518 posts</td></tr>
+<tr><td><strong>TV</strong></td><td>Entertainment pipeline. 8 steps, 3-tier fact verification, franchise H2 handling, 14 benchmarks. n8n Cloud rebuild (364 nodes)</td><td>93 articles</td></tr>
+<tr><td><strong>HMO</strong></td><td>HMO Insurance Agent Portal. Google Apps Script web app for Maxicare agents &mdash; client management, policy renewals, quote pipeline, provider directory search. Bootstrap 5 SPA, Google Sheets backend. Zero-cost architecture with CLASP workflow, TestResults sheet for systematic test tracking, pre-implementation audit</td><td>Phase 3.5A deployed, 67 test steps, 14 verification functions, 8 deploys</td></tr>
+<tr><td><strong>ADS</strong></td><td>AdSense approval framework (own initiative). Community mining, Life Coherence personas, organic authenticity, YMYL classification</td><td>10-step pipeline</td></tr>
+<tr><td><strong>DF</strong></td><td>Pet health content. SW adaptation with breed discriminators, wave-based image sourcing, welfare gates</td><td>8 batch runs</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer">
+  <p>Jason Mark Advincula &middot; jaze.advincula@gmail.com &middot; November 2026</p>
+</div>

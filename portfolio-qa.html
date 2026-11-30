@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jason Mark Advincula — AI Quality Engineer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0B1120;
+  --surface: #151D2E;
+  --surface-raised: #1A2436;
+  --border: #232F45;
+  --text: #C8CED8;
+  --text-muted: #7B8698;
+  --heading: #F0F2F5;
+  --accent: #7C3AED;
+  --accent2: #E11D8F;
+  --code-bg: #0F1729;
+  --tag-bg: rgba(124,58,237,0.1);
+  --tag-text: #A78BFA;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F8F9FB; --surface: #FFFFFF; --surface-raised: #F1F3F7;
+    --border: #DDE1E8; --text: #3B4252; --text-muted: #6B7280;
+    --heading: #111827; --code-bg: #EEF0F4;
+    --tag-bg: rgba(124,58,237,0.08); --tag-text: #6D28D9;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1120; --surface: #151D2E; --surface-raised: #1A2436;
+  --border: #232F45; --text: #C8CED8; --text-muted: #7B8698;
+  --heading: #F0F2F5; --code-bg: #0F1729;
+  --tag-bg: rgba(124,58,237,0.1); --tag-text: #A78BFA;
+}
+:root[data-theme="light"] {
+  --bg: #F8F9FB; --surface: #FFFFFF; --surface-raised: #F1F3F7;
+  --border: #DDE1E8; --text: #3B4252; --text-muted: #6B7280;
+  --heading: #111827; --code-bg: #EEF0F4;
+  --tag-bg: rgba(124,58,237,0.08); --tag-text: #6D28D9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.72; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+
+h1, h2, h3 { font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); text-wrap: balance; }
+h2 { font-size: 1.35rem; font-weight: 600; margin: 2.8rem 0 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.6rem 0 0.5rem; }
+h4 { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 0.3rem; font-family: 'Inter', system-ui, sans-serif; }
+
+p { margin: 0.5rem 0; max-width: 68ch; }
+strong { color: var(--heading); font-weight: 600; }
+hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+ul { margin: 0.5rem 0 0.5rem 1.4rem; }
+li { margin: 0.3rem 0; }
+li::marker { color: var(--text-muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.hero-top { display: flex; align-items: center; gap: 1.2rem; }
+.hero-avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 1.3rem;
+  color: #fff; letter-spacing: 0.02em;
+}
+.hero-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); }
+.hero-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.4rem 0.6rem; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;
+  line-height: 1; transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+/* Nav */
+.nav { display: flex; gap: 1.5rem; padding: 1rem 0; }
+.nav a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.01em; }
+.nav a:hover { color: var(--heading); }
+
+/* Headline */
+.headline { padding: 2rem 0 0.5rem; }
+.headline-text {
+  font-size: 1.5rem; font-weight: 700; line-height: 1.4; color: var(--heading);
+  font-family: 'DM Sans', system-ui, sans-serif; max-width: 56ch;
+}
+.headline-sub { font-size: 0.95rem; color: var(--text); margin-top: 0.8rem; max-width: 62ch; line-height: 1.8; }
+
+/* Stat row */
+.stat-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.8rem 0; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stat-item { text-align: center; min-width: 80px; }
+.stat-num { font-size: 1.5rem; font-weight: 800; font-family: 'DM Sans', system-ui, sans-serif; color: var(--heading); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; margin-top: 0.1rem; }
+
+/* Project cards */
+.project-card {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 10px; padding: 1.5rem; margin: 1.2rem 0;
+}
+.project-card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+.project-card-header h3 { margin: 0; font-size: 1.05rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+.tag { display: inline-block; padding: 0.15em 0.55em; border-radius: 4px; font-size: 0.72rem; font-weight: 600; background: var(--tag-bg); color: var(--tag-text); letter-spacing: 0.02em; }
+.project-section { margin-top: 0.8rem; }
+.project-section p { font-size: 0.9rem; margin: 0.2rem 0; line-height: 1.7; }
+.project-evidence { font-size: 0.88rem; margin: 0.6rem 0 0.2rem 1.3rem; }
+.project-evidence li { margin: 0.2rem 0; }
+
+/* Accent sections */
+.accent-section { border-left: 3px solid var(--accent); padding-left: 1.3rem; margin: 1.2rem 0; }
+.accent-section h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.accent-section p { font-size: 0.9rem; line-height: 1.7; }
+
+/* Skills grid */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+.skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
+.skill-group h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 0.4rem; font-family: 'Inter', system-ui, sans-serif; }
+.skill-group p { font-size: 0.88rem; margin: 0; color: var(--text); line-height: 1.6; }
+
+/* Contact / Footer */
+.contact { text-align: center; padding: 2.5rem 0 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+.contact h2 { border-bottom: none; text-align: center; }
+.contact-email { font-size: 1.1rem; color: var(--heading); font-weight: 600; margin-top: 0.5rem; }
+.contact-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+/* Accessibility */
+@media (forced-colors: active) {
+  .hero-avatar { background: LinkText !important; }
+  .headline-text { color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  body { padding: 1.5rem 1rem; }
+  .hero-top { gap: 0.8rem; }
+  .hero-name { font-size: 1.3rem; }
+  .hero-avatar { width: 52px; height: 52px; font-size: 1.1rem; }
+  .headline-text { font-size: 1.25rem; }
+  .nav { gap: 1rem; }
+  .stat-row { gap: 1rem; }
+  .stat-item { min-width: 70px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="hero-top">
+    <div class="hero-avatar">JA</div>
+    <div>
+      <div class="hero-name">Jason Mark Advincula</div>
+      <div class="hero-subtitle">jaze.advincula@gmail.com</div>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">&#9790;</button>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#philosophy">Quality Philosophy</a>
+  <a href="#projects">Projects</a>
+  <a href="#resume">Resume</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HEADLINE -->
+<section class="headline">
+  <div class="headline-text">I build quality systems for AI pipelines: guards, test suites, structural QA gates, and audit processes that catch failures before they reach production.</div>
+  <p class="headline-sub">1,141 automated tests. 60+ named guards across 10 categories. 24 hook-enforced behavioral rules. Pre-implementation auditing that catches defects at the design stage. I treat AI output quality as a systems problem. When something goes wrong, the fix is architectural, not a prompt tweak.</p>
+</section>
+
+<!-- STATS -->
+<div class="stat-row">
+  <div class="stat-item"><div class="stat-num">1,141</div><div class="stat-label">Tests</div></div>
+  <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Guards</div></div>
+  <div class="stat-item"><div class="stat-num">1,041</div><div class="stat-label">Smoke Tests</div></div>
+  <div class="stat-item"><div class="stat-num">24</div><div class="stat-label">Rules</div></div>
+  <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">Guard Categories</div></div>
+  <div class="stat-item"><div class="stat-num">67</div><div class="stat-label">Test Steps</div></div>
+  <div class="stat-item"><div class="stat-num">14</div><div class="stat-label">Verification Fns</div></div>
+</div>
+
+<hr>
+
+<!-- QUALITY PHILOSOPHY -->
+<section id="philosophy">
+<h2>Quality Philosophy</h2>
+
+<div class="accent-section">
+  <h3>Every guard traces to a real incident</h3>
+  <p>I do not design for hypothetical risks. Each of my 60+ guards and 24 behavioral rules exists because something failed in production, was diagnosed, and received a systemic fix, not a one-off patch.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Quality is architecture, not discipline</h3>
+  <p>When an LLM gets something wrong, the fix is structural: a trust cascade, a correction chain, a binary gate. Not a prompt tweak or a manual review step. Guards enforce quality whether or not someone is watching.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Test before you build</h3>
+  <p>Pre-implementation auditing (reviewing plans against requirements before writing code) has caught more defects per hour than any post-implementation test suite. I found 6 contradictions, 8 risks, and 5 workflow gaps in one project before a single line was written.</p>
+</div>
+
+</section>
+
+<hr>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+<h2>Featured Projects</h2>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>AUTO: Vehicle Reviews Quality System</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Python</span>
+    <span class="tag">1,041 Tests</span>
+    <span class="tag">60+ Guards</span>
+    <span class="tag">Structural QA</span>
+    <span class="tag">PII Detection</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>AI-generated vehicle reviews must be factually accurate against manufacturer specifications, structurally complete, free of personally identifiable information, and deduplicated, at a scale where manual review is impossible.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>A quality framework with 1,041 smoke tests (grown from 102 through regression prevention), 60+ named guards across 10 categories, and a Step 5b Structural QA gate with 5 programmatic checks: spec consistency, dedup detection (exact + fuzzy + substring + heading), missing-data validation, structural misplacement detection, and correction chain verification. A 6-layer manufacturer trust cascade ensures verified specs cannot be overridden by LLM hallucination at any pipeline stage. PII detection covers 7 prompt locations with manufacturer badge exclusion and PIL fallback.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>10x test growth:</strong> smoke tests grew from 102 to 1,041 through systematic regression prevention</li>
+      <li><strong>60+ named guards</strong> with trigger conditions, failure modes, and incident traceability</li>
+      <li><strong>6-layer trust cascade</strong> preventing hallucinated manufacturer specifications</li>
+      <li><strong>5 automated structural checks</strong> in the QA gate catching dedup, misplacement, and data gaps</li>
+    </ul>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>VOL: Pipeline Contract Enforcement &amp; Testing</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Node.js</span>
+    <span class="tag">105 Tests</span>
+    <span class="tag">3-Tier Testing</span>
+    <span class="tag">Self-Learning Audit</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>A multi-service content pipeline needs test coverage that spans from unit smoke checks through database integration to full cloud deployment, with quality processes that improve themselves over time without manual tuning.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>A 3-tier test architecture (smoke tests, PostgreSQL integration tests, Railway deployment tests) with 105 acceptance tests. Pipeline contract enforcement where each step declares a manifest of what it MUST emit, with automatic violation detection and retry-then-halt. Self-learning audit loops where post-batch findings route to skill files, strengthen patterns on recurrence, and cap growth to prevent context bloat.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>105 acceptance tests</strong> across 3 tiers (smoke, PG, Railway)</li>
+      <li><strong>96.6% acceptance rate</strong> as a measurable quality outcome</li>
+      <li><strong>Contract enforcement</strong> with automatic violation detection and retry-then-halt</li>
+      <li><strong>Self-learning audit loops</strong> that improve pipeline quality over time without manual intervention</li>
+    </ul>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-card-header">
+    <h3>HMO: Pre-Implementation Audit &amp; Systematic Verification</h3>
+  </div>
+  <div class="project-tags">
+    <span class="tag">Google Apps Script</span>
+    <span class="tag">67 Test Steps</span>
+    <span class="tag">14 Verification Fns</span>
+    <span class="tag">Pre-Impl Audit</span>
+  </div>
+  <div class="project-section">
+    <h4>The Problem</h4>
+    <p>Building a production business app on an unconventional stack (Google Apps Script + Sheets) with no traditional QA frameworks available. Testing must be systematic without Jest, Cypress, or any standard test runner.</p>
+  </div>
+  <div class="project-section">
+    <h4>What I Built</h4>
+    <p>A pre-implementation audit process that reviewed the full project plan against requirements before writing any code, surfacing critical defects at the design stage across 3 review rounds. A TestResults tracking sheet embedded in the spreadsheet itself with 67 test steps and 14 verification functions, providing systematic test coverage without depending on any external test framework.</p>
+  </div>
+  <div class="project-section">
+    <h4>Results</h4>
+    <ul class="project-evidence">
+      <li><strong>Pre-implementation audit</strong> caught 6 contradictions, 8 risks, 5 workflow gaps before any code</li>
+      <li><strong>67 test steps</strong> with 14 verification functions tracked in-spreadsheet</li>
+      <li><strong>Systematic verification</strong> on a platform with no traditional QA framework support</li>
+      <li><strong>3 audit rounds</strong> before implementation, preventing defect injection at the design stage</li>
+    </ul>
+  </div>
+</div>
+
+</section>
+
+<hr>
+
+<!-- RESUME -->
+<section id="resume">
+<h2>Resume</h2>
+
+<h3>Technical Skills</h3>
+<div class="skills-grid">
+  <div class="skill-group">
+    <h3>Languages</h3>
+    <p>Python, JavaScript/Node.js, Google Apps Script, HTML/CSS</p>
+  </div>
+  <div class="skill-group">
+    <h3>Testing</h3>
+    <p>Smoke testing, acceptance testing, 3-tier test architecture, contract enforcement, pre-implementation auditing</p>
+  </div>
+  <div class="skill-group">
+    <h3>Quality Systems</h3>
+    <p>Named guards, trust cascades, binary gates, correction chain verification, PII detection, structural QA</p>
+  </div>
+  <div class="skill-group">
+    <h3>AI / ML Services</h3>
+    <p>Claude, Gemini, GPT-5.4, OpenRouter, Nemotron, Sonar Pro, Qwen</p>
+  </div>
+  <div class="skill-group">
+    <h3>Infrastructure</h3>
+    <p>Railway, Cloudflare Workers, PostgreSQL, D1, Google Sheets, CLASP, GitHub auto-deploy</p>
+  </div>
+  <div class="skill-group">
+    <h3>Practices</h3>
+    <p>Incident-driven engineering, 24-rule governance, self-learning audit loops, benchmark-driven evaluation, regression prevention</p>
+  </div>
+</div>
+
+<h3 style="margin-top: 2rem;">How I Work</h3>
+
+<div class="accent-section">
+  <h3>Incident-Driven Quality</h3>
+  <p>Every guard and behavioral rule traces to a production failure. BR#20 was created after statistically confirming that 3/7 pipeline runs died without monitoring vs 4/4 survived with 3-minute polling. BR#13 was created after an API returning HTTP 200 was reported as success without checking actual outcomes. Evidence drives decisions, not assumptions.</p>
+</div>
+
+<div class="accent-section">
+  <h3>Evaluate Before Adopting</h3>
+  <p>43 benchmark studies before adopting any tool. Data-driven rejections: Firecrawl (6&ndash;46% null rates), LLM-native citations (11&ndash;33% hallucination rate), KoalaImages (ghost-404 bug). Data-driven adoptions: GPT Image 2 (0% moderation-block vs Gemini's 22&ndash;33%). Every tool earns its place through measured evidence.</p>
+</div>
+
+<div class="accent-section">
+  <h3>AI-Assisted Development</h3>
+  <p>I govern the AI with 24 behavioral rules, including rules against fabrication (BR#13), rushing self-correction (BR#14), proceeding on ambiguity (BR#16), and building against the plan (BR#24). The AI provides implementation velocity. I provide the judgment and quality governance that makes the velocity safe.</p>
+</div>
+
+</section>
+
+<hr>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <div class="contact-email">jaze.advincula@gmail.com</div>
+  <p class="contact-note">November 2026</p>
+</section>
+
+<script>
+(function() {
+  var t = document.getElementById('themeToggle');
+  var r = document.documentElement;
+  var s = '☀';
+  var m = '☾';
+  function get() {
+    try { return localStorage.getItem('theme'); } catch(e) { return null; }
+  }
+  function set(v) {
+    try { localStorage.setItem('theme', v); } catch(e) {}
+  }
+  var saved = get();
+  if (saved) {
+    r.setAttribute('data-theme', saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    r.setAttribute('data-theme', 'light');
+  }
+  function update() { t.textContent = r.getAttribute('data-theme') === 'light' ? m : s; }
+  update();
+  t.addEventListener('click', function() {
+    var next = r.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    r.setAttribute('data-theme', next);
+    set(next);
+    update();
+  });
+})();
+</script>
+
+</body>
+</html>
