@@ -126,8 +126,9 @@ a:hover { text-decoration: underline; }
 /* Contact / Footer */
 .contact { text-align: center; padding: 2.5rem 0 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
 .contact h2 { border-bottom: none; text-align: center; }
-.contact-email { font-size: 1.1rem; color: var(--heading); font-weight: 600; margin-top: 0.5rem; }
-.contact-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+.contact-email { display: inline-block; font-size: 1.1rem; color: var(--heading); font-weight: 600; margin-top: 0.5rem; text-decoration: none; }
+.contact-email:hover { color: var(--accent); }
+.contact-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
 /* Accessibility */
 @media (forced-colors: active) {
@@ -366,8 +367,8 @@ a:hover { text-decoration: underline; }
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <h2>Contact</h2>
-  <div class="contact-email">jaze.advincula@gmail.com</div>
-  <p class="contact-note">November 2026</p>
+  <a href="mailto:jaze.advincula@gmail.com" class="contact-email">jaze.advincula@gmail.com</a>
+  <p class="contact-note">Updated November 2026</p>
 </section>
 
 <script>
